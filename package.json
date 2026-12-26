@@ -1,0 +1,33 @@
+{
+  "name": "doimus-ohme",
+  "version": "0.1.0",
+  "description": "Doimus plugin for Ohme EV chargers via the Ohme cloud API",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-ohme.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-ohme/issues",
+  "homepage": "https://github.com/doimushome/doimus-ohme#readme",
+  "keywords": [
+    "doimus",
+    "plugin",
+    "ohme",
+    "ev",
+    "charger",
+    "wallbox"
+  ],
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {}
+}

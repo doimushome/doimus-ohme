@@ -1,0 +1,28 @@
+# gitleaks configuration — see https://github.com/gitleaks/gitleaks
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Dependencies are not first-party source"
+paths = [
+  '''node_modules''',
+]
+
+# Ohme's public Firebase Web API key (a client identifier embedded in the Ohme
+# apps and ohmepy, not a user credential). Allowlisted by exact value so a real
+# GCP API key leak is still caught.
+[[rules]]
+id = "generic-api-key"
+  [rules.allowlist]
+  description = "Ohme's public Firebase web client key, not a user credential"
+  regexes = [
+    '''AIzaSyC8ZeZngm33tpOXLpbXeKfwtyZ1WrkbdBY''',
+  ]
+
+[[rules]]
+id = "gcp-api-key"
+  [rules.allowlist]
+  description = "Ohme's public Firebase web client key, not a user credential"
+  regexes = [
+    '''AIzaSyC8ZeZngm33tpOXLpbXeKfwtyZ1WrkbdBY''',
+  ]

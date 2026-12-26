@@ -1,0 +1,29 @@
+{
+  "schema": {
+    "type": "object",
+    "required": ["email", "password"],
+    "properties": {
+      "email": {
+        "type": "string",
+        "title": "Ohme account email",
+        "placeholder": "you@example.com",
+        "description": "Email address of your Ohme account (regular email sign-in — Google/Apple sign-in is not supported)."
+      },
+      "password": {
+        "type": "string",
+        "title": "Ohme account password",
+        "format": "password",
+        "description": "Stored encrypted on your hub; used only to sign in to Ohme's cloud."
+      },
+      "pollInterval": {
+        "type": "integer",
+        "title": "Poll interval (seconds)",
+        "default": 30,
+        "minimum": 10,
+        "maximum": 300,
+        "advanced": true,
+        "description": "How often to read charger state from the Ohme cloud."
+      }
+    }
+  }
+}

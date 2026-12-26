@@ -1,0 +1,19 @@
+doimus-ohme is an independent implementation for the Doimus native plugin API of
+the Ohme cloud API. The implementation was written against the endpoints and JSON
+fields used by the Ohme apps/API (facts about the service).
+
+Protocol references:
+- Home Assistant ohme integration (Apache-2.0) — https://github.com/home-assistant/core/tree/dev/homeassistant/components/ohme
+  Copyright (c) Home Assistant contributors
+  Referred to the Home Assistant integration for the entity model, control set and coordinator cadence; independent reimplementation for the Doimus plugin API. No upstream code included.
+- ohmepy (MIT) — https://github.com/dan-r/ohmepy
+  Copyright (c) dan-r contributors
+  Referred to ohmepy for the Ohme authentication flow, API endpoints, charge session fields and mode/status enums; independent reimplementation for the Doimus plugin API. No upstream code included.
+
+Ohme's Firebase Web API key (a public client identifier embedded in the Ohme apps
+and ohmepy, not a user credential) is used for account sign-in so users only enter
+their Ohme email and password.
+
+The Doimus plugin API replaces Home Assistant's config flow and coordinators;
+the HTTP client, state mapping and UI descriptor were written for Node.js and
+the Doimus hub.
