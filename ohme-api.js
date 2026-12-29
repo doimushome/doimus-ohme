@@ -80,16 +80,19 @@ class OhmeApi {
     });
   }
 
+  _postForm(url, params) {
+    return this._http(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(params).toString(),
+    });
+  }
+
   async login() {
-    const body = new URLSearchParams({
+    const res = await this._postForm(this.authUrl, {
       email: this.email,
       password: this.password,
       returnSecureToken: "true",
-    }).toString();
-    const res = await this._http(this.authUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body,
     });
     if (res.status !== 200 || !res.json || !res.json.idToken) {
       throw new Error("Ohme sign-in failed — check the account email and password");
@@ -105,14 +108,9 @@ class OhmeApi {
     if (Date.now() - this._tokenBirth < TOKEN_MAX_AGE_MS) return;
     if (!this._refreshToken) return this.login();
 
-    const body = new URLSearchParams({
+    const res = await this._postForm(this.refreshUrl, {
       grantType: "refresh_token",
       refreshToken: this._refreshToken,
-    }).toString();
-    const res = await this._http(this.refreshUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body,
     });
     if (res.status !== 200 || !res.json || !res.json.id_token) {
       throw new Error("Ohme session refresh failed");
