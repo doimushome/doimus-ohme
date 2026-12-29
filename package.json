@@ -1,6 +1,6 @@
 {
   "name": "doimus-ohme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Doimus plugin for Ohme EV chargers via the Ohme cloud API",
   "license": "MIT",
   "author": "Matteo Crippa",
